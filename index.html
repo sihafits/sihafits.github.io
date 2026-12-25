@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SIHAFITS - Wear What You Imagine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BLACK & WHITE 3D LANDING -->
+  <div id="landing">
+    <div class="mobile-shell">
+      <div class="runway-grid"></div>
+      <div class="particles">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="scene-3d" id="scene3d">
+        <div class="hero-stage">
+          <div class="logo-3d-vector" id="logo3d" title="SIHAFITS">
+            <div class="brand-layer depth-3" aria-hidden="true">SIHAFITS</div>
+            <div class="brand-layer depth-2" aria-hidden="true">SIHAFITS</div>
+            <div class="brand-layer depth-1">SIHAFITS</div>
+            <div class="shine-sweep">SIHAFITS</div>
+          </div>
+          <p class="hero-sub">Wear What You Imagine</p>
+        </div>
+
+        <div class="carousel-section">
+          <div class="carousel-3d" id="carousel3d">
+            <div class="c-card" data-index="0" data-cat="newborn">
+              <div class="c-inner">
+                <svg viewBox="0 0 64 64"><path d="M22 12 L15 20 L20 24 L22 21 L22 48 L42 48 L42 21 L44 24 L49 20 L42 12 L36 17 L32 15 L28 17 Z" /><path d="M26 48 L26 55 L30 55 L30 48 M34 48 L34 55 L38 55 L38 48" /></svg>
+                <h3>NEWBORN</h3><p>0 – 12 Months</p><span class="view-tag">VIEW ➔</span>
+              </div>
+            </div>
+            <div class="c-card" data-index="1" data-cat="kids">
+              <div class="c-inner">
+                <svg viewBox="0 0 64 64"><path d="M22 14 L13 23 L18 28 L22 23 L21 40 L43 40 L42 23 L46 28 L51 23 L42 14 L36 18 L32 16 L28 18 Z" /><path d="M27 18 Q32 24 37 18" /><path d="M26 40 L26 53 L44 53 L44 40" /></svg>
+                <h3>KIDS</h3><p>1 – 12 Years</p><span class="view-tag">VIEW ➔</span>
+              </div>
+            </div>
+            <div class="c-card" data-index="2" data-cat="adults">
+              <div class="c-inner">
+                <svg viewBox="0 0 64 64"><path d="M24 12 L18 20 L22 23 L26 18 L26 26 C20 34 15 44 14 54 L50 54 C49 44 44 34 38 26 L38 18 L42 23 L46 20 L40 12 Z" /><path d="M26 26 Q32 31 38 26" /></svg>
+                <h3>WOMEN</h3><p>Regular & Oversized</p><span class="view-tag">VIEW ➔</span>
+              </div>
+            </div>
+            <div class="c-card" data-index="3" data-cat="adults">
+              <div class="c-inner">
+                <svg viewBox="0 0 64 64"><path d="M22 12 L12 20 L16 46 L21 45 L21 53 L43 53 L43 45 L48 46 L52 20 L42 12 L32 24 Z" /><path d="M27 12 L32 24 L37 12" /><path d="M32 24 L32 53" /></svg>
+                <h3>MEN & COUPLE</h3><p>Tees & Set of 2</p><span class="view-tag">VIEW ➔</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-nav">
+            <button id="prevCard" class="nav-btn" aria-label="Previous">‹</button>
+            <div class="dots" id="carouselDots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button id="nextCard" class="nav-btn" aria-label="Next">›</button>
+          </div>
+        </div>
+
+        <button id="enterBtn" class="enter-btn"><span>ENTER COLLECTION</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STORE DASHBOARD -->
+  <div id="store">
+    <div class="store-shell">
+      <header>
+        <div class="store-brand">SIHAFITS</div>
+        <p class="store-tagline">Wear What You Imagine</p>
+      </header>
+
+      <div class="filters">
+        <button class="active" data-cat="all">All</button>
+        <button data-cat="newborn">Newborn</button>
+        <button data-cat="kids">Kids</button>
+        <button data-cat="adults">Adults & Couple</button>
+      </div>
+
+      <main id="products"></main>
+
+      <footer>
+        <p>SIHAFITS — WhatsApp: +94 77 236 2811</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 10-IMAGE POPUP GALLERY MODAL -->
+  <div id="modal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close">✕</button>
+      <div class="modal-gallery">
+        <img id="modalImg" src="" alt="Product">
+        <button id="modalPrev" class="gal-btn gal-prev">‹</button>
+        <button id="modalNext" class="gal-btn gal-next">›</button>
+        <div class="gal-counter" id="galCounter">1 / 10</div>
+      </div>
+      <div class="modal-info">
+        <h2 id="modalTitle">Product Name</h2>
+        <p id="modalPrice" class="modal-price"></p>
+        <p id="modalSize" class="modal-size"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <a id="modalWaBtn" class="modal-wa-btn" href="#" target="_blank">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script>
+    const landing = document.getElementById("landing");
+    const enterBtn = document.getElementById("enterBtn");
+    const logo3d = document.getElementById("logo3d");
+    const scene3d = document.getElementById("scene3d");
+    const filterButtons = document.querySelectorAll(".filters button");
+
+    function openStore(selectedCat) {
+      if (selectedCat) {
+        filterButtons.forEach(b => {
+          b.classList.toggle("active", b.dataset.cat === selectedCat);
+        });
+        if (typeof render === "function") render(selectedCat);
+      }
+      landing.classList.add("zoom-in");
+      setTimeout(() => {
+        landing.style.display = "none";
+        window.scrollTo(0, 0);
+      }, 700);
+    }
+
+    enterBtn.addEventListener("click", () => openStore("all"));
+    logo3d.addEventListener("click", () => openStore("all"));
+
+    /* ===== 3D CAROUSEL ===== */
+    const cards = document.querySelectorAll(".c-card");
+    const dots = document.querySelectorAll("#carouselDots .dot");
+    let currentIndex = 0;
+    const total = cards.length;
+    const angleStep = 360 / total;
+
+    function updateCarousel() {
+      cards.forEach((card, i) => {
+        const angle = (i - currentIndex) * angleStep;
+        const normalized = ((angle % 360) + 540) % 360 - 180;
+        const rad = (normalized * Math.PI) / 180;
+        const translateZ = Math.cos(rad) * 145;
+        const translateX = Math.sin(rad) * 92;
+        const rotateY = -normalized * 0.55;
+        const scale = Math.cos(rad) * 0.22 + 0.84;
+        const opacity = Math.abs(normalized) > 105 ? 0.22 : 1;
+
+        card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = Math.round(100 - Math.abs(normalized));
+        card.classList.toggle("is-front", i === currentIndex);
+      });
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+    }
+
+    function nextSlide() { currentIndex = (currentIndex + 1) % total; updateCarousel(); }
+    function prevSlide() { currentIndex = (currentIndex - 1 + total) % total; updateCarousel(); }
+
+    document.getElementById("nextCard").addEventListener("click", nextSlide);
+    document.getElementById("prevCard").addEventListener("click", prevSlide);
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        if (i === currentIndex) openStore(card.dataset.cat);
+        else { currentIndex = i; updateCarousel(); }
+      });
+    });
+
+    let touchStartX = 0;
+    const carouselEl = document.getElementById("carousel3d");
+    carouselEl.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    carouselEl.addEventListener("touchend", e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) diff > 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    let autoTimer = setInterval(nextSlide, 3200);
+    carouselEl.addEventListener("mouseenter", () => clearInterval(autoTimer));
+    carouselEl.addEventListener("mouseleave", () => { autoTimer = setInterval(nextSlide, 3200); });
+    updateCarousel();
+
+    function handleTilt(clientX, clientY) {
+      if (landing.style.display === "none") return;
+      const x = (window.innerWidth / 2 - clientX) / 30;
+      const y = (window.innerHeight / 2 - clientY) / 30;
+      scene3d.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    }
+    window.addEventListener("mousemove", e => handleTilt(e.clientX, e.clientY));
+    window.addEventListener("touchmove", e => {
+      if (e.touches[0]) handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    /* ===== 10-IMAGE MODAL GALLERY ===== */
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalSize = document.getElementById("modalSize");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+    const galCounter = document.getElementById("galCounter");
+
+    let activeImages = [];
+    let activeImgIndex = 0;
+    let activeProduct = null;
+
+    window.openProductModal = function(index) {
+      activeProduct = products[index];
+      activeImages = activeProduct.images && activeProduct.images.length ? activeProduct.images : [activeProduct.images[0]];
+      activeImgIndex = 0;
+
+      modalTitle.textContent = activeProduct.name;
+      modalPrice.innerHTML = `LKR ${activeProduct.price.toLocaleString()}` +
+        (activeProduct.oldPrice ? ` <span class="old-price">LKR ${activeProduct.oldPrice.toLocaleString()}</span>` : "");
+      modalSize.textContent = `Available Sizes: ${activeProduct.size}`;
+      modalDesc.textContent = activeProduct.desc || "";
+
+      const msg = `Hello SIHAFITS, I want to order: ${activeProduct.name} (${activeProduct.size}) - LKR ${activeProduct.price}`;
+      modalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      updateModalImage();
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function updateModalImage() {
+      modalImg.src = activeImages[activeImgIndex];
+      modalImg.onerror = () => { modalImg.src = "image/logo.jpg.jpeg"; };
+      galCounter.textContent = `${activeImgIndex + 1} / ${activeImages.length}`;
+    }
+
+    document.getElementById("modalNext").addEventListener("click", () => {
+      activeImgIndex = (activeImgIndex + 1) % activeImages.length;
+      updateModalImage();
+    });
+    document.getElementById("modalPrev").addEventListener("click", () => {
+      activeImgIndex = (activeImgIndex - 1 + activeImages.length) % activeImages.length;
+      updateModalImage();
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    let mTouchX = 0;
+    modalImg.addEventListener("touchstart", e => { mTouchX = e.touches[0].clientX; }, { passive: true });
+    modalImg.addEventListener("touchend", e => {
+      const diff = mTouchX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) document.getElementById("modalNext").click();
+        else document.getElementById("modalPrev").click();
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
