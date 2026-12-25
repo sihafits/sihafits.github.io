@@ -2,7 +2,7 @@
 const WHATSAPP_NUMBER = "94772362811";
 
 const products = [
-  // ===== 1. NEWBORN COLLECTION (Images Added) =====
+  // ===== 1. NEWBORN COLLECTION =====
   {
     name: "Bodysuit - Single Piece",
     category: "newborn",
@@ -11,9 +11,9 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/bodysuit_single_1.jpg",
-      "image/bodysuit_single_2.jpg",
-      "image/bodysuit_single_3.jpg"
+      "Image/bodysuit_single_1.jpg",
+      "Image/bodysuit_single_2.jpg",
+      "Image/bodysuit_single_3.jpg"
     ]
   },
   {
@@ -24,10 +24,10 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Bodysuit & Customized Hat. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/bodysuit_2pcs_1.jpg",
-      "image/bodysuit_2pcs_2.jpg",
-      "image/bodysuit_2pcs_3.jpg",
-      "image/bodysuit_2pcs_4.jpg"
+      "Image/bodysuit_2pcs_1.jpg",
+      "Image/bodysuit_2pcs_2.jpg",
+      "Image/bodysuit_2pcs_3.jpg",
+      "Image/bodysuit_2pcs_4.jpg"
     ]
   },
   {
@@ -38,10 +38,10 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Bodysuit, Customized Hat & Pair of Customized Booties. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/bodysuit_3pcs_1.jpg",
-      "image/bodysuit_3pcs_2.jpg",
-      "image/bodysuit_3pcs_3.jpg",
-      "image/bodysuit_3pcs_4.jpg"
+      "Image/bodysuit_3pcs_1.jpg",
+      "Image/bodysuit_3pcs_2.jpg",
+      "Image/bodysuit_3pcs_3.jpg",
+      "Image/bodysuit_3pcs_4.jpg"
     ]
   },
   {
@@ -52,10 +52,10 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Bodysuit, Customized Hat, Pair of Customized Mittens & Pair of Customized Booties. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/bodysuit_4pcs_1.jpg",
-      "image/bodysuit_4pcs_2.jpg",
-      "image/bodysuit_4pcs_3.jpg",
-      "image/bodysuit_4pcs_4.jpg"
+      "Image/bodysuit_4pcs_1.jpg",
+      "Image/bodysuit_4pcs_2.jpg",
+      "Image/bodysuit_4pcs_3.jpg",
+      "Image/bodysuit_4pcs_4.jpg"
     ]
   },
   {
@@ -66,9 +66,9 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Sleepsuit. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/sleepsuit_1_1.jpg",
-      "image/sleepsuit_1_2.jpg",
-      "image/sleepsuit_1_3.jpg"
+      "Image/sleepsuit_1_1.jpg",
+      "Image/sleepsuit_1_2.jpg",
+      "Image/sleepsuit_1_3.jpg"
     ]
   },
   {
@@ -79,10 +79,10 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Sleepsuit & Customized Hat. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/sleepsuit_2_1.jpg",
-      "image/sleepsuit_2_2.jpg",
-      "image/sleepsuit_2_3.jpg",
-      "image/sleepsuit_2_4.jpg"
+      "Image/sleepsuit_2_1.jpg",
+      "Image/sleepsuit_2_2.jpg",
+      "Image/sleepsuit_2_3.jpg",
+      "Image/sleepsuit_2_4.jpg"
     ]
   },
   {
@@ -93,14 +93,14 @@ const products = [
     size: "Newborn / 0–3M / 3–6M / 6–9M / 9–12M",
     desc: "Set Includes: Customized Sleepsuit, Customized Hat & Customized Mittens. Please share your baby's name, age (months/years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/sleepsuit_3_1.jpg",
-      "image/sleepsuit_3_2.jpg",
-      "image/sleepsuit_3_3.jpg",
-      "image/sleepsuit_3_4.jpg"
+      "Image/sleepsuit_3_1.jpg",
+      "Image/sleepsuit_3_2.jpg",
+      "Image/sleepsuit_3_3.jpg",
+      "Image/sleepsuit_3_4.jpg"
     ]
   },
 
-  // ===== 2. KIDS COLLECTION (Images Added) =====
+  // ===== 2. KIDS COLLECTION =====
   {
     name: "Kids T-Shirt (Customize)",
     category: "kids",
@@ -109,9 +109,9 @@ const products = [
     size: "2–4Y / 4–6Y / 6–8Y / 8–10Y",
     desc: "Custom Printed Kids T-Shirt. Please share your child's name, age (years), and your design idea or reference image to proceed with your order. ✨",
     images: [
-      "image/kids_tshirt_1.jpg",
-      "image/kids_tshirt_2.jpg",
-      "image/kids_tshirt_3.jpg"
+      "Image/kids_tshirt_1.jpg",
+      "Image/kids_tshirt_2.jpg",
+      "Image/kids_tshirt_3.jpg"
     ]
   }
 ];
@@ -127,7 +127,7 @@ function render(cat) {
   list.forEach(p => {
     const realIndex = products.indexOf(p);
     const count = p.images ? p.images.length : 1;
-    const mainImg = (p.images && p.images[0]) ? p.images[0] : "image/logo.jpg.jpeg";
+    const mainImg = (p.images && p.images[0]) ? p.images[0] : "Image/logo.jpg.jpeg";
     const msg = `Hello SIHAFITS, I want to order: ${p.name} (${p.size}) - LKR ${p.price}`;
     const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
@@ -135,7 +135,7 @@ function render(cat) {
     div.className = "card";
     div.innerHTML = `
       <div class="card-img-wrap" onclick="openProductModal(${realIndex})">
-        <img src="${mainImg}" alt="${p.name}" loading="lazy" onerror="this.src='image/logo.jpg.jpeg'">
+        <img src="${mainImg}" alt="${p.name}" onerror="this.onerror=null; this.src='Image/logo.jpg.jpeg';">
         <span class="photo-badge">📷 ${count} Photos</span>
       </div>
       <h3>${p.name}</h3>

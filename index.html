@@ -228,7 +228,7 @@
       activeProduct = products[index];
       activeImages = (activeProduct.images && activeProduct.images.length)
         ? activeProduct.images
-        : ["image/logo.jpg.jpeg"];
+        : ["Image/logo.jpg.jpeg"];
       activeImgIndex = 0;
 
       modalTitle.textContent = activeProduct.name;
@@ -247,8 +247,11 @@
     };
 
     function updateModalImage() {
+      modalImg.onerror = () => {
+        modalImg.onerror = null;
+        modalImg.src = "Image/logo.jpg.jpeg";
+      };
       modalImg.src = activeImages[activeImgIndex];
-      modalImg.onerror = () => { modalImg.src = "image/logo.jpg.jpeg"; };
       galCounter.textContent = `${activeImgIndex + 1} / ${activeImages.length}`;
     }
 
@@ -275,7 +278,6 @@
       toggleFullscreen();
     });
 
-    // Tap image to open/close Full Screen view
     modalImg.addEventListener("click", () => {
       if (!imgMoved) toggleFullscreen();
     });
@@ -298,7 +300,6 @@
       }
     });
 
-    // Touch Swipe inside Modal Gallery
     modalImg.addEventListener("touchstart", e => {
       imgTouchStartX = e.touches[0].clientX;
       imgMoved = false;
