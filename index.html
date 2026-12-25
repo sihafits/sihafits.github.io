@@ -96,16 +96,19 @@
     </div>
   </div>
 
-  <!-- 10-IMAGE POPUP GALLERY MODAL -->
+  <!-- POPUP GALLERY MODAL (Full Image + Fullscreen Zoom) -->
   <div id="modal" class="modal-overlay">
-    <div class="modal-box">
+    <div class="modal-box" id="modalBox">
       <button id="closeModal" class="modal-close">✕</button>
-      <div class="modal-gallery">
+
+      <div class="modal-gallery" id="modalGallery">
         <img id="modalImg" src="" alt="Product">
         <button id="modalPrev" class="gal-btn gal-prev">‹</button>
         <button id="modalNext" class="gal-btn gal-next">›</button>
-        <div class="gal-counter" id="galCounter">1 / 10</div>
+        <button id="fullscreenBtn" class="gal-fullscreen" title="Full Screen">⛶</button>
+        <div class="gal-counter" id="galCounter">1 / 3</div>
       </div>
+
       <div class="modal-info">
         <h2 id="modalTitle">Product Name</h2>
         <p id="modalPrice" class="modal-price"></p>
@@ -204,7 +207,7 @@
       if (e.touches[0]) handleTilt(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
-    /* ===== 10-IMAGE MODAL GALLERY ===== */
+    /* ===== POPUP GALLERY MODAL + FULLSCREEN ===== */
     const modal = document.getElementById("modal");
     const modalImg = document.getElementById("modalImg");
     const modalTitle = document.getElementById("modalTitle");
@@ -213,14 +216,19 @@
     const modalDesc = document.getElementById("modalDesc");
     const modalWaBtn = document.getElementById("modalWaBtn");
     const galCounter = document.getElementById("galCounter");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
 
     let activeImages = [];
     let activeImgIndex = 0;
     let activeProduct = null;
+    let imgTouchStartX = 0;
+    let imgMoved = false;
 
     window.openProductModal = function(index) {
       activeProduct = products[index];
-      activeImages = activeProduct.images && activeProduct.images.length ? activeProduct.images : [activeProduct.images[0]];
+      activeImages = (activeProduct.images && activeProduct.images.length)
+        ? activeProduct.images
+        : ["image/logo.jpg.jpeg"];
       activeImgIndex = 0;
 
       modalTitle.textContent = activeProduct.name;
@@ -233,6 +241,7 @@
       modalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
       updateModalImage();
+      modal.classList.remove("fullscreen");
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     };
@@ -243,32 +252,67 @@
       galCounter.textContent = `${activeImgIndex + 1} / ${activeImages.length}`;
     }
 
-    document.getElementById("modalNext").addEventListener("click", () => {
+    function nextModalImg() {
       activeImgIndex = (activeImgIndex + 1) % activeImages.length;
       updateModalImage();
-    });
-    document.getElementById("modalPrev").addEventListener("click", () => {
+    }
+
+    function prevModalImg() {
       activeImgIndex = (activeImgIndex - 1 + activeImages.length) % activeImages.length;
       updateModalImage();
+    }
+
+    document.getElementById("modalNext").addEventListener("click", nextModalImg);
+    document.getElementById("modalPrev").addEventListener("click", prevModalImg);
+
+    function toggleFullscreen() {
+      modal.classList.toggle("fullscreen");
+      fullscreenBtn.textContent = modal.classList.contains("fullscreen") ? "✕" : "⛶";
+    }
+
+    fullscreenBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFullscreen();
     });
+
+    // Tap image to open/close Full Screen view
+    modalImg.addEventListener("click", () => {
+      if (!imgMoved) toggleFullscreen();
+    });
+
     document.getElementById("closeModal").addEventListener("click", () => {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-    });
-    modal.addEventListener("click", e => {
-      if (e.target === modal) {
+      if (modal.classList.contains("fullscreen")) {
+        modal.classList.remove("fullscreen");
+        fullscreenBtn.textContent = "⛶";
+      } else {
         modal.classList.remove("open");
         document.body.style.overflow = "";
       }
     });
 
-    let mTouchX = 0;
-    modalImg.addEventListener("touchstart", e => { mTouchX = e.touches[0].clientX; }, { passive: true });
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        modal.classList.remove("fullscreen", "open");
+        fullscreenBtn.textContent = "⛶";
+        document.body.style.overflow = "";
+      }
+    });
+
+    // Touch Swipe inside Modal Gallery
+    modalImg.addEventListener("touchstart", e => {
+      imgTouchStartX = e.touches[0].clientX;
+      imgMoved = false;
+    }, { passive: true });
+
+    modalImg.addEventListener("touchmove", () => {
+      imgMoved = true;
+    }, { passive: true });
+
     modalImg.addEventListener("touchend", e => {
-      const diff = mTouchX - e.changedTouches[0].clientX;
+      const diff = imgTouchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 40) {
-        if (diff > 0) document.getElementById("modalNext").click();
-        else document.getElementById("modalPrev").click();
+        if (diff > 0) nextModalImg();
+        else prevModalImg();
       }
     }, { passive: true });
   </script>
